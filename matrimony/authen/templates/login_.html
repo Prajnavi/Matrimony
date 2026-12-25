@@ -1,0 +1,39 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-heading">
+            <h1>Welcome Back!</h1>
+            <p>Login to find your perfect match</p>
+        </div>
+
+        {% if messages %}
+            <div class="login-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form action="" method="POST" class="login-form">
+            {% csrf_token %}
+            {{form.as_p}}
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="login-links">
+            <a href="{% url 'forget_password' %}">Forgot Password?</a>
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

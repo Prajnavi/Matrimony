@@ -1,0 +1,121 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="profile-page">
+    <div class="profile-card">
+        <div class="profile-heading">
+            <h1>My Profile</h1>
+            <p>Manage your personal information</p>
+        </div>
+
+        {% if messages %}
+            <div class="profile-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="profile-image">
+            <img src="{{pro_img.pro_img.url}}" alt="Profile Image">
+            <h2>{{request.user.first_name}} {{request.user.last_name}}</h2>
+            <p>@{{request.user}}</p>
+        </div>
+
+        <div class="matrimony-actions">
+            <a href="{% url 'create_profile' %}" class="create-btn">
+                Create Matrimonial Profile
+            </a>
+
+            <a href="{% url 'update_profile' %}" class="update-profile-btn">
+                Update Matrimonial Profile
+            </a>
+        </div>
+
+
+        <!-- activate / deactivate  -->
+        <div class="profile-visibility">
+            <h4>Profile visibility</h4>
+            {% if profile.is_active %}
+                <p>Your Profile is currently Active</p>
+                <form action="{% url 'toggle_profile_visibility' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit"  class="deactivate-btn">Deactivate Profile</button>
+                </form>
+            {% else %}
+                <p>Your Profile is currently Hidden</p>
+                <form action="{% url 'toggle_profile_visibility' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="reactivate-btn">Reactivate Profile</button>
+                </form>
+            {% endif %}
+        </div>
+
+
+
+        <div class="profile-details">
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>First Name</label>
+                    <h3>{{request.user.first_name}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Last Name</label>
+                    <h3>{{request.user.last_name}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Username</label>
+                    <h3>{{request.user}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Date of Birth</label>
+                    <h3>{{request.user.date_of_birth}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Age</label>
+                    <h3>{{request.user.age}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <h3>{{request.user.phone_number}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Gender</label>
+                    <h3>{{request.user.gender}}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <h3>{{request.user.email}}</h3>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="profile-account-actions">
+            <a href="{% url 'update' %}" class="edit-btn">Edit Profile</a>
+
+            <a href="{% url 'reset_password' %}" class="password-btn">
+                Reset Password
+            </a>
+
+            <a href="{% url 'logout_' %}" class="logout-btn">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

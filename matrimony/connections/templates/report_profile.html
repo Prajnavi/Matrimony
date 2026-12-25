@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="report-profile-page">
+
+    <div class="report-container">
+
+        <div class="report-header">
+
+            <h1>Report Profile</h1>
+            <p>Help us maintain a safe and trusted matrimony community</p>
+        </div>
+
+        <div class="report-card">
+
+            <div class="report-user">
+                <p>You are reporting</p>
+
+                <h3>
+                    {{ profile.user.first_name }}
+                    {{ profile.user.last_name }}
+                </h3>
+            </div>
+
+            <form method="POST" class="report-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-report-btn">
+                    <i class="fa-solid fa-flag"></i>
+                    Submit Report
+                </button>
+            </form>
+
+            <a href="{% url 'profile_details' profile.id %}"
+               class="cancel-report-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Cancel
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

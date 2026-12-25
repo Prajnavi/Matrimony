@@ -1,0 +1,110 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="sent-page">
+
+    <div class="sent-container">
+
+        <!-- Page Heading -->
+        <div class="sent-heading">
+            <h1>Sent Interests</h1>
+            <p>Keep track of the profiles you have shown interest in.</p>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="sent-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Sent Interest List -->
+        <div class="sent-list">
+
+            {% for intrest in intrests %}
+
+                <div class="sent-card">
+
+                    <div class="sent-card-header">
+
+                        <div class="sent-avatar">
+                            {{intrest.receiver.first_name|first|upper}}
+                        </div>
+
+                        <div class="sent-user-info">
+                            <h2>
+                                {{intrest.receiver.first_name}}
+                                {{intrest.receiver.last_name}}
+                            </h2>
+                            <p>@{{intrest.receiver.username}}</p>
+                        </div>
+
+                        <div class="sent-status">
+
+                            {% if intrest.status == 'Pending' %}
+                                <span class="status-pending">Pending</span>
+
+                            {% elif intrest.status == 'Accepted' %}
+                                <span class="status-accepted">Accepted</span>
+
+                            {% elif intrest.status == 'Rejected' %}
+                                <span class="status-rejected">Rejected</span>
+
+                            {% else %}
+                                <span class="status-other">{{intrest.status}}</span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="sent-card-details">
+
+                        <div class="sent-detail">
+                            <label>Username</label>
+                            <p>{{intrest.receiver.username}}</p>
+                        </div>
+
+                        <div class="sent-detail">
+                            <label>Request Status</label>
+                            <p>{{intrest.status}}</p>
+                        </div>
+
+                        <div class="sent-detail">
+                            <label>Sent On</label>
+                            <p>{{intrest.created_at}}</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-sent-interests">
+
+                    <div class="no-sent-icon">♥</div>
+
+                    <h2>No Sent Interests Yet</h2>
+
+                    <p>You haven't shown interest in any profiles yet. Start exploring profiles and connect with someone special!</p>
+
+                    <a href="{% url 'browse_profiles' %}">
+                        Browse Profiles
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

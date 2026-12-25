@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="blocked-page">
+    <div class="blocked-container">
+        <div class="blocked-heading">
+            <h1>Blocked Users</h1>
+            <p>Manage the users you have blocked.</p>
+        </div>
+        <div class="blocked-card">
+            {% for item in blocked_list %}
+                <div class="blocked-user-item">
+                    <div class="blocked-user-info">
+                        <div class="blocked-user-icon">
+                            {{item.blocked.username|first|upper}}
+                        </div>
+                        <div>
+                            <h3>{{item.blocked.username}}</h3>
+                            <p>Blocked User</p>
+                        </div>
+                    </div>
+                    <form action="{% url 'unblock_user' item.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="unblock-btn">
+                            Unblock
+                        </button>
+                    </form>
+                </div>
+            {% empty %}
+                <div class="blocked-empty">
+                    <h2>No Blocked Users</h2>
+                    <p>You have not blocked anyone.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

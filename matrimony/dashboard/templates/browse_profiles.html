@@ -1,0 +1,171 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="browse-page">
+
+    <div class="browse-container">
+
+        <!-- Page Heading -->
+        <div class="browse-heading">
+            <h1>Discover Your Perfect Match</h1>
+            <p>Explore profiles and find someone special to begin your journey with.</p>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="browse-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Search and Filters -->
+        <div class="browse-filter-card">
+
+            <div class="filter-heading">
+                <h2>Find Your Match</h2>
+                <p>Use filters to find profiles that match your preferences.</p>
+            </div>
+
+            <form action="" method="GET" class="browse-filter-form">
+
+                <div class="filter-field search-field">
+                    <label>Search Name</label>
+                    <input type="text" name="search" placeholder="Search by name">
+                </div>
+
+                <div class="filter-field">
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">All Genders</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label>Religion</label>
+                    <select name="religion">
+                        <option value="">All Religion</option>
+                        <option value="Hindu">Hindu</option>
+                        <option value="Muslim">Muslim</option>
+                        <option value="Christian">Christian</option>
+                        <option value="Sikh">Sikh</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label>City</label>
+                    <input type="text" name="city" placeholder="Enter City">
+                </div>
+
+                <div class="filter-field">
+                    <label>Marital Status</label>
+                    <select name="marital_status">
+                        <option value="">All Marital Status</option>
+                        <option value="Never Married">Never Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="submit">Search Profiles</button>
+                    <a href="{% url 'browse_profiles' %}">Clear Filters</a>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Profile Results -->
+        <div class="browse-results">
+
+            <div class="results-heading">
+                <h2>Available Profiles</h2>
+                <p>Explore profiles and know more about them.</p>
+            </div>
+
+            <div class="profiles-grid">
+
+                {% for profile in profiles %}
+
+                    <div class="browse-profile-card">
+
+                        <div class="browse-profile-image">
+
+                            {% if profile.user.proimagemodel.pro_img %}
+                                <img src="{{profile.user.proimagemodel.pro_img.url}}" alt="Profile Picture">
+                            {% else %}
+                                <div class="default-profile-image">
+                                    ♥
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="browse-profile-info">
+
+                            <h3>{{profile.user.first_name}} {{profile.user.last_name}}</h3>
+
+                            <div class="browse-profile-details">
+
+                                <p>
+                                    <span>Religion</span>
+                                    <strong>{{profile.religion}}</strong>
+                                </p>
+
+                                <p>
+                                    <span>Education</span>
+                                    <strong>{{profile.education}}</strong>
+                                </p>
+
+                                <p>
+                                    <span>Occupation</span>
+                                    <strong>{{profile.occupation}}</strong>
+                                </p>
+
+                                <p>
+                                    <span>City</span>
+                                    <strong>{{profile.city}}</strong>
+                                </p>
+
+                                <p>
+                                    <span>State</span>
+                                    <strong>{{profile.state}}</strong>
+                                </p>
+
+                            </div>
+
+                            <a href="{% url 'profile_details' profile.id %}" class="view-profile-btn">
+                                View Profile
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="no-profiles">
+                        <div class="no-profile-icon">♥</div>
+                        <h3>No Profiles Available</h3>
+                        <p>We couldn't find any matching profiles. Try changing your search filters.</p>
+                        <a href="{% url 'browse_profiles' %}">Clear Filters</a>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

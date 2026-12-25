@@ -1,0 +1,45 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="create-matrimony-page">
+    <div class="create-matrimony-container">
+        <div class="create-matrimony-heading">
+            <h1>Create Matrimonial Profile</h1>
+            <p>Share your details and take the first step towards finding your perfect life partner.</p>
+        </div>
+        {% if messages %}
+            <div class="create-matrimony-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="create-matrimony-card">
+            <div class="create-account-info">
+                <label>Your Account</label>
+                <input type="text" value="{{request.user}}" disabled>
+            </div>
+            <form action="" method="POST" class="create-matrimony-form">
+                {% csrf_token %}
+                <div class="create-form-section">
+                    <div class="create-section-heading">
+                        <!-- <span>01</span> -->
+                        <div>
+                            <h2>Matrimonial Information</h2>
+                            <p>Enter your personal and matrimonial details</p>
+                        </div>
+                    </div>
+                    {{form.as_p}}
+                </div>
+                <div class="create-form-actions">
+                    <button type="submit">Create Profile</button>
+                </div>
+            </form>
+        </div>
+        <div class="create-matrimony-note">
+            <p>Your information helps us find suitable matches for you.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

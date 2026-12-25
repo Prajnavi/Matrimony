@@ -1,0 +1,124 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="received-page">
+
+    <div class="received-container">
+
+        <!-- Page Heading -->
+        <div class="received-heading">
+            <h1>Received Interests</h1>
+            <p>People who are interested in connecting with you.</p>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="received-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Interest Cards -->
+        <div class="received-list">
+
+            {% for intrest in intrests %}
+
+                <div class="received-card">
+
+                    <div class="received-card-header">
+
+                        <div class="sender-avatar">
+                            {{intrest.sender.first_name|first|upper}}
+                        </div>
+
+                        <div class="sender-info">
+                            <h2>
+                                {{intrest.sender.first_name}}
+                                {{intrest.sender.last_name}}
+                            </h2>
+                            <p>@{{intrest.sender.username}}</p>
+                        </div>
+
+                        <div class="interest-status">
+                            {% if intrest.status == 'Pending' %}
+                                <span class="status-pending">Pending</span>
+                            {% elif intrest.status == 'Accepted' %}
+                                <span class="status-accepted">Accepted</span>
+                            {% elif intrest.status == 'Rejected' %}
+                                <span class="status-rejected">Rejected</span>
+                            {% else %}
+                                <span class="status-other">{{intrest.status}}</span>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                    <div class="received-card-details">
+
+                        <div class="received-detail">
+                            <label>Username</label>
+                            <p>{{intrest.sender.username}}</p>
+                        </div>
+
+                        <div class="received-detail">
+                            <label>Request Status</label>
+                            <p>{{intrest.status}}</p>
+                        </div>
+
+                        <div class="received-detail">
+                            <label>Received On</label>
+                            <p>{{intrest.created_at}}</p>
+                        </div>
+
+                    </div>
+
+                    {% if intrest.status == 'Pending' %}
+
+                        <div class="received-actions">
+
+                            <form action="{% url 'respond_intrest' intrest.id %}" method="POST">
+                                {% csrf_token %}
+
+                                <button type="submit" name="action" value="accept" class="accept-btn">
+                                    ✓ Accept
+                                </button>
+
+                                <button type="submit" name="action" value="reject" class="reject-btn">
+                                    ✕ Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-interests">
+
+                    <div class="no-interest-icon">♥</div>
+
+                    <h2>No Interests Yet</h2>
+
+                    <p>You haven't received any interests yet. Don't worry, your perfect match might be just around the corner!</p>
+
+                    <a href="{% url 'browse_profiles' %}">Browse Profiles</a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

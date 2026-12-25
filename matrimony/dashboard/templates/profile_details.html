@@ -1,0 +1,163 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="details-page">
+
+    <div class="details-container">
+
+        {% if messages %}
+            <div class="details-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Profile Header -->
+        <div class="details-header">
+
+            <div class="details-profile-image">
+
+                {% if profile.user.proimagemodel.pro_img %}
+                    <img src="{{profile.user.proimagemodel.pro_img.url}}" alt="Profile Picture">
+                {% else %}
+                    <div class="details-default-image">♥</div>
+                {% endif %}
+
+            </div>
+
+            <div class="details-profile-name">
+                <span class="details-label">MATRIMONIAL PROFILE</span>
+
+                <h1>
+                    {{profile.user.first_name}}
+                    {{profile.user.last_name}}
+                </h1>
+
+                <p>{{profile.city}}, {{profile.state}}</p>
+            </div>
+
+        </div>
+
+        <!-- Personal Details -->
+        <div class="details-section">
+
+            <h2>Personal Information</h2>
+
+            <div class="details-grid">
+
+                <div class="details-item">
+                    <label>Gender</label>
+                    <p>{{profile.user.gender}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>Religion</label>
+                    <p>{{profile.religion}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>Caste</label>
+                    <p>{{profile.caste}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>Height</label>
+                    <p>{{profile.height}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>Marital Status</label>
+                    <p>{{profile.marital_status}}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Education and Career -->
+        <div class="details-section">
+
+            <h2>Education & Career</h2>
+
+            <div class="details-grid">
+
+                <div class="details-item">
+                    <label>Education</label>
+                    <p>{{profile.education}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>Occupation</label>
+                    <p>{{profile.occupation}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>Annual Income</label>
+                    <p>{{profile.annual_income}}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Location -->
+        <div class="details-section">
+
+            <h2>Location Details</h2>
+
+            <div class="details-grid">
+
+                <div class="details-item">
+                    <label>City</label>
+                    <p>{{profile.city}}</p>
+                </div>
+
+                <div class="details-item">
+                    <label>State</label>
+                    <p>{{profile.state}}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- About Me -->
+        <div class="about-section">
+
+            <h2>About Me</h2>
+
+            <p>{{profile.about}}</p>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="details-actions">
+
+            <form action="{% url 'send_intrest' profile.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="send-interest-btn">
+                    Send Interest
+                </button>
+            </form>
+
+            <form action="{% url 'block_user' profile.user.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="send-interest-btn">Block User</button>
+            </form>
+
+            <a href="{% url 'report_profile' profile.id %}" class="back-browse-btn">Report Profile</a>
+
+            <a href="{% url 'browse_profiles' %}" class="back-browse-btn">
+                Back to Browse Profiles
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

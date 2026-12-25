@@ -1,0 +1,31 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="partner-preference-page">
+
+    <div class="preference-container">
+
+        <div class="preference-heading">
+            <h1>Partner Preferences</h1>
+            <p>Set your preferences to find your ideal life partner</p>
+        </div>
+
+        <div class="preference-card">
+
+            <form method="POST" class="preference-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="preference-btn">
+                    Set Preferences
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

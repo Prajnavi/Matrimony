@@ -1,0 +1,51 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="update-page">
+
+    <div class="update-card">
+
+        <div class="update-heading">
+            <h1>Update Your Details</h1>
+            <p>Keep your profile information up to date</p>
+        </div>
+
+        {% if messages %}
+            <div class="update-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="update-image">
+            <img src="{{pro_img.pro_img.url}}" alt="Profile Image">
+            <h3>Profile Photo</h3>
+            <p>Update your profile picture</p>
+        </div>
+
+        <form action="" method="POST" enctype="multipart/form-data" class="update-form">
+
+            {% csrf_token %}
+
+            <div class="update-section">
+                <h2>Profile Picture</h2>
+                {{pro_form.as_p}}
+            </div>
+
+            <div class="update-section">
+                <h2>Personal Information</h2>
+                {{form.as_p}}
+            </div>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

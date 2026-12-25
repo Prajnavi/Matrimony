@@ -1,0 +1,23 @@
+<nav>
+    <div class="logo">
+        <h1>MATCH ♥ MAKER</h1>
+    </div>
+    <div class="links">
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'browse_profiles' %}">Browse Profile</a>
+            <a href="{% url 'received_intrests' %}">Received Intrests</a>
+            <a href="{% url 'sent_intrests' %}">Sent Intrests</a>
+            <a href="{% url 'blocked_users' %}">Blocked Users</a>
+            <a href="{% url 'partner_preference' %}">Partner Preferences</a>
+            <a href="{% url 'logout_' %}">Logout</a>
+            <a href="{% url 'profile' %}">Profile [ {{request.user}} 
+                <img src="{{pro_img.pro_img.url}}" alt="no imge" style="height: 30px; border-radius: 50%;"> ]
+            </a>
+        {% else %}
+            <a href="{% url 'login_' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        
+    </div>
+</nav>

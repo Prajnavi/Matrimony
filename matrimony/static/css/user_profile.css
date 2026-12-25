@@ -1,0 +1,504 @@
+/*! create profile */
+
+.create-matrimony-page {
+    min-height: 85vh;
+    padding: 40px 20px;
+    background: #fff7f8;
+    box-sizing: border-box;
+
+    .create-matrimony-container {
+        max-width: 750px;
+        margin: auto;
+
+        /* Heading */
+        .create-matrimony-heading {
+            text-align: center;
+            margin-bottom: 30px;
+
+            h1 {
+                color: #8b1e3f;
+                font-size: 30px;
+                margin: 0 0 12px;
+            }
+
+            p {
+                color: #888;
+                font-size: 14px;
+                line-height: 1.7;
+                max-width: 600px;
+                margin: auto;
+            }
+        }
+
+        /* Messages */
+        .create-matrimony-messages {
+            padding: 12px 15px;
+            background: #fff0f2;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+
+            h4 {
+                color: #d93025;
+                font-size: 14px;
+                margin: 5px;
+            }
+        }
+
+        /* Form Card */
+        .create-matrimony-card {
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(139, 30, 63, 0.09);
+            box-sizing: border-box;
+
+            /* Account Information */
+            .create-account-info {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+                margin-bottom: 30px;
+                padding: 18px;
+                background: #fff7f8;
+                border: 1px solid #f3e4e8;
+                border-radius: 9px;
+
+                label {
+                    color: #8b1e3f;
+                    font-size: 13px;
+                    font-weight: 700;
+                }
+
+                input {
+                    width: 100%;
+                    padding: 12px;
+                    border: 1px solid #ead8de;
+                    border-radius: 7px;
+                    background: #f9f5f6;
+                    color: #777;
+                    font-size: 14px;
+                    box-sizing: border-box;
+                    outline: none;
+                }
+            }
+
+            /* Form */
+            .create-matrimony-form {
+                .create-form-section {
+                    padding: 22px;
+                    background: #fffafb;
+                    border: 1px solid #f2e2e7;
+                    border-radius: 10px;
+
+                    .create-section-heading {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        margin-bottom: 25px;
+                        padding-bottom: 18px;
+                        border-bottom: 1px solid #f0dce2;
+
+                        span {
+                            width: 42px;
+                            height: 42px;
+                            min-width: 42px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            background: #8b1e3f;
+                            color: white;
+                            border-radius: 50%;
+                            font-size: 14px;
+                            font-weight: 700;
+                        }
+
+                        h2 {
+                            color: #8b1e3f;
+                            font-size: 19px;
+                            margin: 0 0 6px;
+                        }
+
+                        p {
+                            color: #999;
+                            font-size: 12px;
+                            margin: 0;
+                        }
+                    }
+
+                    /* Django Generated Fields */
+                    p {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                        margin: 0 0 20px;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        label {
+                            color: #444;
+                            font-size: 14px;
+                            font-weight: 600;
+                        }
+
+                        input,
+                        select,
+                        textarea {
+                            width: 100%;
+                            padding: 12px 14px;
+                            border: 1px solid #ddd;
+                            border-radius: 7px;
+                            outline: none;
+                            background: white;
+                            color: #444;
+                            font-size: 14px;
+                            font-family: inherit;
+                            box-sizing: border-box;
+                            transition: 0.3s;
+
+                            &:focus {
+                                border-color: #8b1e3f;
+                                box-shadow: 0 0 5px rgba(139, 30, 63, 0.13);
+                            }
+                        }
+
+                        textarea {
+                            min-height: 110px;
+                            resize: vertical;
+                        }
+
+                        ul {
+                            color: #d93025;
+                            font-size: 12px;
+                            padding-left: 20px;
+                            margin: 5px 0;
+                        }
+
+                        .helptext {
+                            color: #999;
+                            font-size: 12px;
+                        }
+                    }
+                }
+
+                /* Submit Button */
+                .create-form-actions {
+                    margin-top: 25px;
+
+                    button {
+                        width: 100%;
+                        padding: 14px;
+                        background: #8b1e3f;
+                        color: white;
+                        border: none;
+                        border-radius: 7px;
+                        font-family: 'Times New Roman', Times, serif;
+                        letter-spacing: 0.4px;
+                        font-size: 14px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: 0.3s;
+
+                        &:hover {
+                            background: #b52b50;
+                            transform: translateY(-2px);
+                            box-shadow: 0 4px 12px rgba(139, 30, 63, 0.18);
+                        }
+                    }
+                }
+            }
+        }
+
+        /* Bottom Note */
+        .create-matrimony-note {
+            text-align: center;
+            margin-top: 20px;
+
+            p {
+                color: #a15a70;
+                font-size: 13px;
+                margin: 0;
+            }
+        }
+    }
+}
+/* Tablet */
+@media (max-width: 768px) {
+    .create-matrimony-page {
+        padding: 30px 18px;
+
+        .create-matrimony-container {
+            .create-matrimony-card {
+                padding: 25px;
+            }
+        }
+    }
+}
+/* Mobile */
+@media (max-width: 480px) {
+    .create-matrimony-page {
+        padding: 25px 12px;
+
+        .create-matrimony-container {
+            .create-matrimony-heading {
+                h1 {
+                    font-size: 24px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            .create-matrimony-card {
+                padding: 18px 13px;
+
+                .create-matrimony-form {
+                    .create-form-section {
+                        padding: 15px;
+
+                        .create-section-heading {
+                            gap: 10px;
+
+                            span {
+                                width: 35px;
+                                height: 35px;
+                                min-width: 35px;
+                            }
+
+                            h2 {
+                                font-size: 16px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*! update profile */
+
+.update-matrimony-page {
+    min-height: 80vh;
+    padding: 45px 20px;
+    background: #fff7f8;
+
+    .update-matrimony-container {
+        width: 100%;
+        max-width: 750px;
+        margin: auto;
+    }
+
+    .page-heading {
+        text-align: center;
+        margin-bottom: 30px;
+
+        .heading-icon {
+            display: inline-block;
+            font-size: 38px;
+            color: #a83258;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            color: #7d1838;
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        p {
+            color: #777;
+            font-size: 15px;
+            margin: 0;
+        }
+    }
+
+    .message-container {
+        margin-bottom: 20px;
+        text-align: center;
+
+        .message {
+            color: #b42318;
+            background: #fff0f0;
+            border: 1px solid #ffd1d1;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+    }
+
+    .update-matrimony-card {
+        background: #fff;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 5px 25px rgba(80, 20, 40, 0.09);
+        border: 1px solid #f3dce3;
+    }
+
+    .account-info {
+        background: #fff5f7;
+        border: 1px solid #f1d6df;
+        border-radius: 9px;
+        padding: 16px;
+        margin-bottom: 28px;
+
+        label {
+            display: block;
+            color: #7d1838;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #e5c6d0;
+            border-radius: 7px;
+            background: #f8f4f5;
+            color: #777;
+            font-size: 15px;
+            cursor: not-allowed;
+        }
+    }
+
+    .update-matrimony-form {
+        .form-heading {
+            margin-bottom: 25px;
+
+            h3 {
+                color: #7d1838;
+                font-size: 21px;
+                margin: 0 0 7px;
+            }
+
+            p {
+                color: #888;
+                font-size: 14px;
+                margin: 0;
+            }
+        }
+
+        p {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #e2cbd2;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            color: #444;
+            background: #fff;
+            transition: 0.3s ease;
+
+            &:focus {
+                border-color: #a83258;
+                box-shadow: 0 0 0 3px rgba(168, 50, 88, 0.1);
+            }
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .helptext {
+            display: none;
+        }
+
+        ul.errorlist {
+            color: #c62828;
+            font-size: 13px;
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        .update-profile-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #8b1e43;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 0.4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+
+            &:hover {
+                background: #64132f;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 12px rgba(100, 19, 47, 0.2);
+            }
+        }
+    }
+}
+/* Tablet */
+@media (max-width: 768px) {
+    .update-matrimony-page {
+        padding: 35px 18px;
+
+        .update-matrimony-card {
+            padding: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 26px;
+        }
+    }
+}
+/* Mobile */
+@media (max-width: 480px) {
+    .update-matrimony-page {
+        padding: 25px 12px;
+
+        .page-heading h1 {
+            font-size: 23px;
+        }
+
+        .page-heading p {
+            font-size: 13px;
+        }
+
+        .update-matrimony-card {
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .update-matrimony-form {
+            input,
+            select,
+            textarea {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .update-profile-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,52 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="update-matrimony-page">
+    <div class="update-matrimony-container">
+
+        <div class="page-heading">
+            <h1>Update Matrimonial Profile</h1>
+            <p>Keep your profile information up to date</p>
+        </div>
+
+        {% if messages %}
+            <div class="message-container">
+                {% for i in messages %}
+                    <h4 class="message">{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="update-matrimony-card">
+
+            <div class="account-info">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    value="{{request.user}}"
+                    disabled
+                >
+            </div>
+
+            <form action="" method="POST" class="update-matrimony-form">
+                {% csrf_token %}
+
+                <div class="form-heading">
+                    <h3>Update Your Details</h3>
+                    <p>Make changes to your matrimonial information below.</p>
+                </div>
+
+                {{form.as_p}}
+
+                <button type="submit" class="update-profile-btn">
+                    Update Profile
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

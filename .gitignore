@@ -1,0 +1,43 @@
+# Python virtual environment
+myenv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django local files
+matrimony/db.sqlite3
+matrimony/db.sqlite3-journal
+
+# User uploaded profile images
+matrimony/media/profile/*
+!matrimony/media/profile/.gitkeep
+
+# Keep default placeholder image
+!matrimony/media/default.jpg
+
+# Environment variables and secrets
+.env
+*.env
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test and coverage files
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/

@@ -1,0 +1,101 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="matches-page">
+
+    <div class="matches-container">
+
+        <div class="matches-header">
+            <h1>Recommended Matches</h1>
+            <p>Discover profiles that match your partner preferences</p>
+        </div>
+
+        {% if messages %}
+            <div class="matches-messages">
+                {% for i in messages %}
+                    <p>{{ i }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="matches-grid">
+
+            {% for profile in profiles %}
+
+                <div class="match-card">
+
+                    <div class="match-card-header">
+                        <div class="profile-icon">
+                            {% if profile.user.proimagemodel.pro_img %}
+                                <img src="{{profile.user.proimagemodel.pro_img.url}}" alt="Profile Picture">
+                            {% else %}
+                                <div class="default-profile-image">
+                                    ♥
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <h3>
+                            {{ profile.user.first_name }}
+                            {{ profile.user.last_name }}
+                        </h3>
+                    </div>
+
+                    <div class="match-details">
+                        <p>
+                            <strong>Religion</strong>
+                            <span>{{ profile.religion }}</span>
+                        </p>
+
+                        <p>
+                            <strong>City</strong>
+                            <span>{{ profile.city }}</span>
+                        </p>
+
+                        <p>
+                            <strong>Education</strong>
+                            <span>{{ profile.education }}</span>
+                        </p>
+
+                        <p>
+                            <strong>Occupation</strong>
+                            <span>{{ profile.occupation }}</span>
+                        </p>
+                    </div>
+
+                    <a href="{% url 'profile_details' profile.id %}"
+                       class="view-profile-btn">
+                        View Profile
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-matches">
+                    <i class="fa-solid fa-heart"></i>
+
+                    <h2>No Matching Profiles Found</h2>
+
+                    <p>
+                        We couldn't find profiles matching your preferences.
+                        Try updating your partner preferences.
+                    </p>
+
+                    <a href="{% url 'partner_preference' %}"
+                       class="update-preference-btn">
+                        Update Partner Preferences
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

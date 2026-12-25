@@ -1,0 +1,111 @@
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="home-page">
+    <div class="home-container">
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h1>Welcome, {{user.first_name}}!</h1>
+                <p>Let's take a step closer to finding your perfect life partner.</p>
+            </div>
+            <!-- <div class="welcome-icon">
+                <span>♥</span>
+            </div> -->
+        </div>
+        {% if messages %}
+            <div class="home-messages">
+                {% for i in messages %}
+                    <h4>{{i}}</h4>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="home-profile-card">
+            {% if profile %}
+                <div class="home-section-heading">
+                    <div>
+                        <h2>Your Matrimonial Profile</h2>
+                        <p>Your profile information at a glance</p>
+                    </div>
+                    <span class="profile-status">Profile Created</span>
+                </div>
+                <div class="home-profile-details">
+                    <div class="home-detail-item">
+                        <label>Religion</label>
+                        <p>{{profile.religion}}</p>
+                    </div>
+                    <div class="home-detail-item">
+                        <label>Education</label>
+                        <p>{{profile.education}}</p>
+                    </div>
+                    <div class="home-detail-item">
+                        <label>Occupation</label>
+                        <p>{{profile.occupation}}</p>
+                    </div>
+                    <div class="home-detail-item">
+                        <label>City</label>
+                        <p>{{profile.city}}</p>
+                    </div>
+                    <div class="home-detail-item">
+                        <label>State</label>
+                        <p>{{profile.state}}</p>
+                    </div>
+                </div>
+                <div class="home-profile-action">
+                    <a href="{% url 'update_profile' %}">Update Matrimonial Profile</a>
+                </div>
+            {% else %}
+                <div class="complete-profile">
+                    <!-- <div class="complete-profile-icon">
+                        ♥
+                    </div> -->
+                    <h2>Complete Your Matrimonial Profile</h2>
+                    <p>Please complete your profile to browse matches and connect with potential life partners.</p>
+                    <a href="{% url 'create_profile' %}">Create Your Profile</a>
+                </div>
+            {% endif %}
+        </div>
+        <!-- ! -->
+         <div class="home-profiles-details">
+            <div class="home-profiles-detail-total">
+                <h4> Total Profiles Available</h4>
+                <p>{{total_profiles}}</p>
+                <a href="{% url 'browse_profiles' %}">Browse Profile</a>
+            </div>
+            <div class="home-profiles-detail-int-rec">
+                <h4>Intrest received</h4>
+                <p>{{received_intersts}}</p>
+                <a href="{% url 'received_intrests' %}">View received Intrests</a>
+            </div>
+            <div class="home-profiles-detail-int-sent">
+                <h4>Intrest Sent</h4>
+                <p>{{sent_intrests}}</p>
+                <a href="{% url 'sent_intrests' %}">View sent Intrests</a>
+            </div>
+            <div class="home-profiles-detail-int-acept">
+                <h4>Accepted intrests</h4>
+                <p>{{accepted_intrests}}</p>
+            </div>
+         </div>
+         <!-- ! -->
+        <div class="browse-match-section">
+            <div class="browse-match-content">
+                <span class="match-label">YOUR JOURNEY STARTS HERE</span>
+                <h2>Find Your Perfect Life Partner</h2>
+                <p>Discover profiles, explore compatibility and take the first step towards a beautiful relationship.</p>
+                <a href="{% url 'browse_profiles' %}">
+                    Browse Profiles
+                </a>
+                <a href="{% url 'matches' %}">
+                    Your Preference Matches
+                </a>
+            </div>
+            <!-- <div class="browse-match-decoration">
+                <span>♥</span>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+{% endblock %}
