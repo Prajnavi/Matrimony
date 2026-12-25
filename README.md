@@ -1,4 +1,4 @@
-# Matrimony -Match Maker- Find Your Perfect Life Partner
+# Matrimony - Match Maker - Find Your Perfect Life Partner
 
 A Django-based Matrimony Web Application that helps users create matrimonial profiles, discover potential partners, connect with other users, and manage their partner preferences in a simple and user-friendly platform.
 
@@ -261,6 +261,6 @@ Name : Prajnavi
 Email : prajnavimuniyal@gmail.com
 Portfolio : https://prajnavi-portfolio.netlify.app
 
-## 📄 License
+## License
 
 This project is intended for educational and portfolio purposes.
